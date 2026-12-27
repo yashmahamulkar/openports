@@ -6,7 +6,11 @@ on:
 
 jobs:
   test:
-    runs-on: ubuntu-latest
+    # ubuntu-24.04: ubuntu-latest moved to 26.04, whose runner image no
+    # longer ships Python 3.8/3.9, so those matrix jobs fail at setup on
+    # every push and PR. Pinning keeps the declared python_requires=">=3.6"
+    # coverage; re-pin or drop the old versions when they leave the matrix.
+    runs-on: ubuntu-24.04
     strategy:
       fail-fast: false
       matrix:
